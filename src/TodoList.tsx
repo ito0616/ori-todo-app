@@ -12,7 +12,7 @@ const TodoList = (props: Props) => {
 
   if (todos.length === 0) {
     return (
-      <div className="text-red-500">
+      <div className="rounded-md border border-dashed border-slate-300 bg-slate-50 px-4 py-6 text-center text-sm text-red-500">
         現在、登録されているタスクはありません。
       </div>
     );

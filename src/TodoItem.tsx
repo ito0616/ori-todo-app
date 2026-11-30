@@ -10,7 +10,11 @@ type Props = {
   remove: (id: string) => void;
 };
 
-const num2star = (n: number): string => "★".repeat(4 - n);
+const submissionLabel: Record<string, { text: string; className: string }> = {
+  paper:     { text: "紙",        className: "bg-slate-100 text-slate-600" },
+  teams:     { text: "Teams",    className: "bg-purple-100 text-purple-700" },
+  classroom: { text: "Classroom", className: "bg-green-100 text-green-700" },
+};
 
 const formattedDate = (date: Date) => {
   if (date.getHours() === 0 && date.getMinutes() === 0) {
@@ -45,12 +49,6 @@ const TodoItem = (props: Props) => {
             {todo.name}
           </span>
         </label>
-        <span
-          aria-label={`優先度: ${todo.priority}`}
-          className="tracking-tighter text-orange-400"
-        >
-          {num2star(todo.priority)}
-        </span>
         {todo.deadline && (
           <span className="flex items-center text-sm text-slate-500">
             <FontAwesomeIcon icon={faClock} className="mr-0.5" />
@@ -62,17 +60,27 @@ const TodoItem = (props: Props) => {
             完了済み
           </span>
         )}
+        {todo.submit && submissionLabel[todo.submit] && (
+          <span
+            className={twMerge(
+              "rounded-full px-2 py-0.5 text-xs font-medium",
+              submissionLabel[todo.submit].className,
+            )}
+          >
+            {submissionLabel[todo.submit].text}
+          </span>
+        )}
       </div>
       <button
         type="button"
         onClick={() => props.remove(todo.id)}
-        aria-label={`${todo.name}を削除`}
+        aria-label={`${todo.name}を完了`}
         className={twMerge(
           "shrink-0 cursor-pointer rounded-md px-2 py-1 text-sm font-bold",
           "bg-rose-300 text-white hover:bg-rose-500",
         )}
       >
-        削除
+        完了
       </button>
     </div>
   );

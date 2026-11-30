@@ -2,6 +2,7 @@ export type Todo = {
     id: string;
     name: string;
     isDone: boolean;
-    priority: number;
     deadline: Date | null;
+    createdAt: Date;
+    submit: "paper" | "teams" | "classroom" | null;
 };

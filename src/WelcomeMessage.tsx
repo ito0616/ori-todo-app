@@ -3,7 +3,6 @@ import React from "react";
 // コンポーネントに渡す引数 (Props) の型を定義する
 // 型には Props という名前を付けることがよくあります。
 type Props = {
-  name: string;
   uncompletedCount: number;
 };
 
@@ -18,7 +17,7 @@ const WelcomeMessage = (props: Props) => {
   // 【重要】JSX を使って UI を記述し、return で返す
   return (
     <div className="text-blue-700">
-      {greeting}、{props.name}さん。
+      {greeting},
       現在の未完了タスクは{props.uncompletedCount}です。
     </div>
   );
