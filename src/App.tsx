@@ -200,7 +200,7 @@ const App = () => {
 
   return (
     <div className="mx-4 my-10 max-w-4xl md:mx-auto">
-      <h1 className="mb-2 text-3xl font-bold">TodoApp</h1>
+      <h1 className="mb-2 text-3xl font-bold">一目で<strong>「課題あるやん」</strong>TODOアプリ</h1>
       <div className="mb-5">
         <WelcomeMessage
           uncompletedCount={uncompletedCount}
